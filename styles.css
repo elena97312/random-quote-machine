@@ -1,0 +1,88 @@
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --muted: #94a3b8;
+  --text: #e5e7eb;
+  --accent: #22d3ee;
+  --accent-600: #0891b2;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", "Noto Sans", sans-serif;
+  background: radial-gradient(1200px 800px at 80% -200px, #1f2937 0%, var(--bg) 60%);
+  color: var(--text);
+  display: grid;
+  place-items: center; /* centra orizzontalmente e verticalmente */
+  min-height: 100vh;
+  transition: background 0.9s ease; /* sfumatura su cambio colore */
+}
+
+#quote-box {
+  width: min(720px, 94vw);
+  background: rgba(255,255,255,0.10); /* sostituito dinamicamente via inline style */
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 18px;
+  padding: 32px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.5);
+  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease;
+}
+
+/* Testo citazione più grande e gradevole, con virgolette decorative */
+#text {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+  position: relative;
+}
+#text::before {
+  content: "“";
+  position: relative;
+  margin-right: 6px;
+  font-size: 42px;
+  opacity: 0.9;
+}
+#text::after {
+  content: "”";
+  position: relative;
+  margin-left: 4px;
+  font-size: 42px;
+  opacity: 0.9;
+}
+
+#author {
+  margin-top: 14px;
+  font-weight: 600;
+  text-align: right;
+  opacity: 0.95;
+}
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.08);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.05s ease, background 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+.btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.2); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: linear-gradient(180deg, var(--accent), var(--accent-600)); color: #0b1220; border: none; font-weight: 700; }
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.small { font-size: 12px; color: var(--muted); }
